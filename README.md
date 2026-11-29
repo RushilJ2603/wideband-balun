@@ -5,6 +5,8 @@ Rushil Jain (241EC148) and Jainam Sonigara (241EC155).
 
 A balun joins an unbalanced 50 Ω line to a balanced load. This project reproduces the tapered microstrip to parallel strip balun of Vinayagamoorthy, Coetzee and Jayalath (IEEE VTC 2012 Spring, doi 10.1109/VETECS.2012.6240118) in the FDTD solver [openEMS](https://www.openems.de), checks each result of the paper, and redesigns the taper so that the balun covers the whole L band on the same 70 mm × 18 mm board. The substrate is RT/duroid 5880 (εr = 2.2, h = 1.5748 mm) and the balun transforms 50 Ω to 188 Ω, the input impedance of a self-complementary spiral antenna.
 
+The work is written up as a five-page paper in the IEEE conference format, [paper/Wideband_Balun_Paper.pdf](paper/Wideband_Balun_Paper.pdf). The full report is in `report/` and the slides are in `slides/`.
+
 ## Results
 
 Back to back, the paper design and the improved design, both in openEMS with the same settings:
@@ -35,9 +37,11 @@ The improved balun uses 60 of its 70 mm for a Klopfenstein taper (ripple 0.12, A
 python run_demo.py
 ```
 
-This checks that openEMS and the result files are in place, then opens MATLAB with a window of buttons (`src/balun_demo.m`). One button opens the openEMS model of the improved balun with its mesh in AppCSXCAD. Two buttons build a coarse copy of the improved or the paper design (0.7 million cells instead of 3.1 million), run openEMS on it (about 3 minutes on 16 threads) and plot it over the saved full run. If the solver does not finish, the saved copy of the same coarse run in `results/` is plotted instead. The other buttons plot saved results: the 3D model, the paper comparison, a three-mesh check, Table I, current balance, the field in three cross-sections, the pulse moving through the balun, the spiral antenna, the impedance profiles and the effect of each change made to the paper design.
+This checks that openEMS and the result files are in place, then opens MATLAB with a window of buttons (`src/balun_demo.m`). One button opens the openEMS model of the improved balun with its mesh in AppCSXCAD. Two buttons build a coarse copy of the improved or the paper design (0.7 million cells instead of 3.1 million), run openEMS on it (about 3 minutes on 16 threads) and plot it over the saved full run. If the solver does not finish, the saved copy of the same coarse run in `results/` is plotted instead. The other buttons plot saved results: the 3D model, the paper comparison, a three-mesh check, current balance, the field in three cross-sections, the pulse moving through the balun, the spiral antenna, the impedance profiles and the effect of each change made to the paper design.
 
 The runs behind the demo are written by `matlab -batch "build_demo"` after `python3 change_steps.py`; `export_movie.py` turns the time-domain dump of `movie_improved` into `results/movie_improved.mat`.
+
+`src/quick_plots.m` holds one section per extra plot of the saved results: return loss, VSWR, input impedance, Smith chart, group delay, power balance, current balance, comparisons between runs, the taper formulas, the antenna patterns and others. Run the first section, then any other, with Ctrl+Enter in the MATLAB editor.
 
 ## Reproducing
 
@@ -59,6 +63,9 @@ matlab -batch "post_spiral('spiral_full')"     # and the other two
 python3 far_field.py spiral_full spiral_full_improved   # after nf2ff.exe nf2ff.xml in each run folder
 python3 summarize.py              # results/summary.csv, spiral_numbers.csv, spiral_fig11.csv
 python3 plots.py                  # results/figures/
+cd ../paper
+python3 make_figures.py           # paper/figures/
+python3 build_paper.py            # paper .docx, .doc and .pdf (needs Word)
 ```
 
 The antenna models hold the spiral board and the balun board together, as in Fig. 9 of the paper, with a 50 Ω lumped port at the lower edge of the balun; each has about 20 million cells and runs for 1.7 hours on 16 threads. The far field is computed by `nf2ff.exe nf2ff.xml` in the run folder. The simulated 10 GHz pattern of Fig. 11 of the paper was read with `digitize_paper.py fig11`.
@@ -77,6 +84,7 @@ src/        openEMS models (MATLAB), cross-section solver, line model, synthesis
 geometry/   outline of every simulated structure: z, top width, bottom width (mm)
 data/paper/ S11 curves of Figs. 7 and 10 and the 10 GHz pattern of Fig. 11, digitised from the paper
 results/    S-parameters, strip currents, field maps, summary.csv, figures/
-report/     report source (Markdown) and build script
-slides/     presentation build script
+paper/      paper source (Markdown), figures and build scripts, and the paper as .pdf, .docx and .doc
+report/     report source (Markdown), build script, and the report as .docx, .doc and .pdf
+slides/     presentation build script and the slides as .pptx and .pdf
 ```
