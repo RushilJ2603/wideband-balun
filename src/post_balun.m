@@ -1,10 +1,5 @@
-% Reads a finished balun run and writes the results to results/<name>.csv.
-%
-% CSV columns: frequency (GHz), S11 and S21 (real, imaginary), or S22 and
-% S12 under the same names when port 2 is driven, and the
-% currents through the top and bottom strip at the junction (real,
-% imaginary). The field dumps are read by export_fields.py instead, since
-% MATLAB's HDF5 reader cannot open files written by HDF5 2.x.
+% Reads a finished balun run and writes S11, S21 and the currents in the
+% two strips to results/<name>.csv.
 
 function post_balun(name)
 setup_paths();

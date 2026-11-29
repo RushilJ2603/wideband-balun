@@ -1,23 +1,7 @@
-"""Synthesis of the improved balun.
+"""Klopfenstein taper sweep with the line model, the improved outline, and
+the outlines of the published profile and structure A.
 
-The paper's taper follows an exponential impedance law over 45 mm and then
-runs 20 mm of parallel strip. Here the same 70 mm is used differently:
-
-  * the impedance follows a Klopfenstein profile, which for a given length
-    gives the lowest reflection in the passband, and the taper is longer,
-    ending 5 mm before the balanced end;
-  * the ratio of bottom to top conductor width falls smoothly from 3.75
-    (4.8 mm over 18 mm at the feed) to 1 at the balanced end, as
-    r = 1 + 2.75 (1 - u)^p with u the normalised position;
-  * at every point the top strip width is solved from the cross-section
-    table so that the line has the profile impedance, which corrects the
-    deviations found in Table I of the paper;
-  * the parallel strip is sized for 188 ohm rather than 178 ohm.
-
-The transmission-line model in taper.py ranks candidate designs; the chosen
-one is then checked with the full-wave model.
-
-Usage: python3 design_improved.py            sweep and write geometry
+    python3 design_improved.py
 """
 
 import numpy as np
@@ -38,8 +22,7 @@ def synthesize(T, Lt, gm, p=2.0, n=121):
     w = np.array([T.width_for_ratio(z, ri) for z, ri in zip(Zu, r)])
     wb = r * w
     z = FEED + u * Lt
-    # The Klopfenstein profile has small steps at both ends; they are drawn
-    # as 0.05 mm long transitions.
+    # the steps at both ends of the profile are drawn as 0.05 mm transitions
     rows = [[0.0, W50, WB0], [FEED - 0.05, W50, WB0]]
     rows += [[zi, wi, bi] for zi, wi, bi in zip(z, w, wb)]
     zend = FEED + Lt
@@ -92,13 +75,8 @@ def sweep():
 
 
 def paper_stated(T, p=2.0, n=91):
-    """Structure B built to the impedances that Table I states. They follow
-    Z = 50 (188/50)^(z/50), the exponential law of Fig. 2(a) of the paper,
-    which gives 70 ohm at 12.7 mm, 110 ohm at 29.8 mm and so on. The 50 ohm
-    line runs to z = 5 mm as in the table, the law takes over from there to
-    z = 50 mm, and 188 ohm parallel strip runs to 70 mm. At each point the
-    top width is solved from the cross-section table with the same width
-    ratio rule as the improved balun."""
+    """Structure B built to the stated impedances of Table I,
+    Z = 50 (188/50)^(z/50) from 5 to 50 mm, then 188 ohm parallel strip."""
     z = np.linspace(FEED, 50.0, n)
     u = (z - FEED) / (50.0 - FEED)
     Zu = 50.0 * (ZL / 50.0) ** (z / 50.0)
@@ -118,11 +96,11 @@ def write_paper_stated():
     write("paper_B_stated", g[:, 0], g[:, 1], g[:, 2])
     pd.DataFrame(dict(z_mm=g[:, 0], w_mm=g[:, 1], wb_mm=g[:, 2], Z_ohm=np.round(prof[1], 2),
                       eeff=np.round(prof[2], 4))).to_csv(RES / "profile_paper_B_stated.csv", index=False)
-    # Structure A: the same top strip over a ground that narrows linearly.
+    # structure A: same top strip, ground narrowing linearly
     z, wend = g[:, 0], g[-1, 1]
     wb = np.where(z <= FEED, WB0, np.where(z >= 50.0, wend, WB0 + (wend - WB0) * (z - FEED) / (50.0 - FEED)))
     write("paper_A_stated", z, g[:, 1], wb)
-    # 4 mm of parallel strip between the two baluns instead of 40 mm.
+    # 4 mm of parallel strip between the baluns instead of 40 mm
     short_middle("paper_B_stated", "paper_B_stated_short", 2.0)
     f = np.linspace(0.5e9, 16e9, 621)
     s11, b11 = evaluate(prof, f)

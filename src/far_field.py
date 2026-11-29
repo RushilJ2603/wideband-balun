@@ -1,22 +1,6 @@
-"""Reads the far field of a spiral run (nf2ff.h5, written by the openEMS
-far-field tool from the run folder) and writes
-
-  results/<name>_patterns.csv   normalised |E| in the xz plane (phi = 0)
-                                and the yz plane (phi = 90), theta from
-                                -180 to 180 degrees, with the directivity
-  results/<name>_hpbw.csv       half-power beamwidth in each plane around
-                                broadside above the spiral (theta = 0), of
-                                the total field and of E_theta and E_phi
-                                alone, and of the total field around
-                                broadside below it (theta = 180, the side
-                                of the balun), columns *_back, and the
-                                width of the main lobe wherever it points,
-                                as CST reports it (3 dB below the maximum
-                                of the cut), columns *_main, with the
-                                direction of that maximum in *_dir
-
-The xz plane contains the balanced feed and is called the E-plane, the yz
-plane the H-plane. Needs h5py.
+"""Patterns and half-power beamwidths from nf2ff.h5 of a spiral run, written
+to results/<name>_patterns.csv and results/<name>_hpbw.csv. Columns ending
+_main give the width of the strongest lobe of each cut. Needs h5py.
 
     python3 far_field.py name [name ...]
 """

@@ -62,10 +62,7 @@ air = opts.air;
 unit = 1e-3;
 
 FDTD = InitFDTD('NrTS', 400000, 'EndCriteria', 1e-4);
-% Sine-modulated Gaussian pulse, 1 to 16 GHz. It is odd about its centre,
-% so it has no DC content; the cosine pulse of SetGaussExcite has some, and
-% with the balun feed that DC part leaves a static field in the substrate
-% that decays only through the substrate loss.
+% Sine-modulated Gaussian pulse, 1 to 16 GHz, with no DC content.
 fc = 7.5e9; fm = 8.5e9;
 t0 = 9 / (2*pi*fc); tau = 3 / (2*pi*fc);
 FDTD = SetCustomExcite(FDTD, fm + fc, sprintf('sin(2*pi*%.6g*(t-%.6g))*exp(-((t-%.6g)/%.6g)^2)', fm, t0, t0, tau));
@@ -142,12 +139,8 @@ else
 end
 CSX = DefineRectGrid(CSX, unit, mesh);
 
-% Microstrip port at the bottom of the balun, wave travelling in +z, field
-% from the +x strip to the -x conductor. Reference plane at the board edge.
-% The feed has a 50 ohm source resistance. Without it the two halves of the
-% antenna are floating conductors, and the small DC content of the
-% excitation leaves a static charge on them that decays only through the
-% substrate loss.
+% Port at the bottom of the balun, reference plane at the board edge,
+% with a 50 ohm source resistance.
 if lumped
     [CSX, port] = AddLumpedPort(CSX, 999, 1, 188, [-r1 -r1/2 h], [r1 r1/2 h], [1 0 0], true);
     zref = 188;
@@ -161,9 +154,7 @@ else
     zref = 50;
 end
 
-% Near-field box for the far-field transform, a few cells inside the PML.
-% The box fields are kept in the frequency domain at the pattern
-% frequencies only, which avoids writing the full time signal to disk.
+% Near-field box for the far field, recorded at the pattern frequencies.
 nb_lo = [mesh.x(12) mesh.y(12) mesh.z(12)];
 nb_hi = [mesh.x(end-11) mesh.y(end-11) mesh.z(end-11)];
 [CSX, nf2ff] = CreateNF2FFBox(CSX, 'nf2ff', nb_lo, nb_hi, 'Frequency', opts.nf2ff_f);

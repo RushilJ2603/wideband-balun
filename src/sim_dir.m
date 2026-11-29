@@ -1,5 +1,4 @@
-% Returns an empty working folder for one simulation. Field dumps can be
-% large, so the folders live in the system temp directory.
+% Empty working folder for one simulation, in the system temp folder.
 
 function d = sim_dir(name)
 d = fullfile(tempdir, 'balun_sims', name);

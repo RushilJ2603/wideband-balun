@@ -1,16 +1,6 @@
-"""Quasi-static solver for the balun cross-section.
-
-The cross-section has a top strip of width w on the upper face of the
-substrate and a bottom strip of width wb on the lower face, both centred.
-With wb much wider than w this is a microstrip line, and with wb equal to w
-it is a parallel-strip line. Laplace's equation is solved by finite
-differences on a graded grid, once with the substrate and once in air. The
-line capacitance comes from the two-conductor capacitance matrix with equal
-and opposite charge on the strips, then
-
-    Z0 = 1 / (c * sqrt(C * C_air)),   eps_eff = C / C_air.
-
-Lengths are in mm.
+"""Quasi-static solver for a strip of width w over a conductor of width wb
+on the substrate. Laplace's equation is solved with and without the
+substrate: Z0 = 1 / (c sqrt(C C_air)), eps_eff = C / C_air. Lengths in mm.
 """
 
 import numpy as np
@@ -81,16 +71,13 @@ def _cap_matrix(xs, ys, w, wb, h, eps_sub, board):
 
     idx = np.arange(nx * ny).reshape(nx, ny)
 
-    # Permittivity and cell sizes padded with zeros outside the grid, so a
-    # node on the boundary simply has no cell on that side.
+    # permittivity and cell sizes, zero outside the grid
     ep = np.zeros((nx + 1, ny + 1))
     ep[1:-1, 1:-1] = eps
     dxp = np.concatenate([[0.0], dx, [0.0]])
     dyp = np.concatenate([[0.0], dy, [0.0]])
 
-    # Finite-volume coupling between each node and its four neighbours.
-    # Horizontal links join (i, j) and (i + 1, j); the flux face spans half
-    # a cell above and below, each with its own permittivity.
+    # finite-volume coupling of each node to its four neighbours
     i, j = np.meshgrid(np.arange(nx - 1), np.arange(ny), indexing="ij")
     ax = (ep[i + 1, j + 1] * dyp[j + 1] + ep[i + 1, j] * dyp[j]) / 2 / dx[i]
     n1, n2 = idx[i, j].ravel(), idx[i + 1, j].ravel()

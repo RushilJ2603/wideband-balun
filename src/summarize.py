@@ -1,24 +1,11 @@
-"""Collects the figures of merit of every finished balun run into
-results/summary.csv, which is where the numbers quoted in the report come
-from.
+"""Figures of merit of every balun run, written to results/summary.csv, and
+the antenna numbers in spiral_numbers.csv and spiral_fig11.csv.
 
-For each run:
-  lo_GHz        lowest frequency above which |S11| stays below -10 dB up
-                to 15 GHz
-  worst_S11_*   largest |S11| between that edge and 15 GHz, and between 1
-                and 12 GHz
-  S21_min_*     smallest |S21| over the same ranges
-  dphi_max      largest departure of the strip current phase difference
-                from 180 degrees, above lo_GHz
-  damp_max      largest strip current amplitude imbalance in dB, above
-                lo_GHz
-  cmrr_min      smallest ratio of differential to common-mode strip current
-                in dB, above lo_GHz, with I_d = (I_top - I_bot) / 2 and
-                I_c = (I_top + I_bot) / 2
-  loss_max      largest fraction of power neither reflected nor
-                transmitted, 1 - |S11|^2 - |S21|^2, above lo_GHz
-  *_p           the same over the band the paper claims, 1.75 to 15 GHz;
-                ok_p is the fraction of that band with |S11| below -10 dB
+lo_GHz is where |S11| goes below -10 dB and stays there up to 15 GHz.
+dphi_max is the phase error of the strip currents, damp_max their amplitude
+imbalance, cmrr_min the differential to common-mode ratio and loss_max the
+largest 1 - |S11|^2 - |S21|^2. Columns ending _p cover 1.75 to 15 GHz;
+ok_p is the matched share of that band.
 """
 
 import numpy as np
@@ -77,10 +64,8 @@ def row(name):
 
 
 def antenna(name, label):
-    """Input match of a full antenna run: the lowest frequency from which
-    |S11| stays below -10 dB up to 2.5 GHz, the bands between 2.5 and 15 GHz
-    where it is not (with their peak), the share of 2.5 to 15 GHz (the band
-    measured in the paper) below -10 dB and the worst |S11| there."""
+    """Match of an antenna run: lower edge, unmatched bands and worst |S11|
+    over 2.5 to 15 GHz."""
     d = load_sp(name)
     if d is None:
         return None
@@ -125,11 +110,8 @@ def lobe(ang, g, c):
 
 
 def fig11(name, label):
-    """The 10 GHz cuts of a full antenna run against the simulated pattern
-    of Fig. 11 of the paper: peak direction, level and -3 dB width of the
-    front lobe (around theta = 0) and back lobe (around 180), and the rms
-    difference in dB where both curves are above -15 dB. Fig. 11 counts the
-    angle anticlockwise in its plot; it is taken here as our theta."""
+    """Front and back lobes of the 10 GHz cuts against Fig. 11 of the paper,
+    and the rms difference where both are above -15 dB."""
     f = PAPER / "fig11_pattern_10GHz.csv"
     pat = RES / f"{name}_patterns.csv"
     if not f.exists() or not pat.exists():

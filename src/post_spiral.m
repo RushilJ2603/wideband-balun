@@ -1,16 +1,7 @@
-% Reads the port of a finished spiral run and prepares the far-field step.
+% Reads the port of a finished spiral run, writes S11 to results/<name>.csv
+% and writes nf2ff.xml for nf2ff.exe in the run folder.
 %
 %   post_spiral(name)
-%
-% Writes the input reflection, referred to the port impedance (50 ohm at
-% the balun, 188 ohm for a lumped feed), to results/<name>.csv and the input file
-% nf2ff.xml for the openEMS far-field tool in the run folder. The tool is
-% then run on that file (nf2ff.exe nf2ff.xml) and far_field.py reads its
-% output. This replaces CalcNF2FF, whose reader relies on MATLAB's HDF5
-% functions, which cannot open files written by HDF5 2.x.
-%
-% Pattern cuts: theta from 0 to 180 degrees at phi = 0, 90, 180 and 270
-% degrees, which together give the full xz and yz planes.
 
 function post_spiral(name)
 setup_paths();

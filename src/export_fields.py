@@ -1,7 +1,5 @@
-"""Converts the frequency-domain field dumps of finished balun runs to
-results/<name>_fields.npz: the magnitude of H one cell above the top
-conductor and one cell below the bottom one, with the mesh lines in mm.
-Needs h5py.
+"""|H| one cell above and below the conductors, from the field dumps of
+finished runs, written to results/<name>_fields.npz. Needs h5py.
 
     python3 export_fields.py name [name ...]
 """

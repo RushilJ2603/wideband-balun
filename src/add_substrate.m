@@ -1,5 +1,4 @@
-% Adds a box of RT/duroid 5880. The loss tangent is converted to a
-% conductivity at 10 GHz, which is how openEMS models dielectric loss.
+% Box of RT/duroid 5880; the loss tangent enters as a conductivity at 10 GHz.
 
 function CSX = add_substrate(CSX, p, start, stop)
 eps0 = 8.854187817e-12;

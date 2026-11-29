@@ -1,7 +1,5 @@
-"""Converts the time-domain and cross-section field recordings of a finished
-balun run to results/<name>.mat for balun_demo: Ez in the middle of the
-substrate on a uniform grid over time (8-bit, normalised), and Ey, Ez at
-5 GHz in three cross-sections, at the phase of largest field. Needs h5py.
+"""Ez over time in the substrate and E at 5 GHz in three cross-sections,
+from a run built with movie = true, written to results/<name>.mat.
 
     python3 export_movie.py movie_improved
 """

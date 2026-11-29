@@ -1,13 +1,7 @@
-"""Outlines used to separate the two changes of the improved design, the
-taper length and the taper profile:
+"""Outlines that change one thing at a time: step_exp60 (exponential
+profile over 60 mm) and step_klop45 (Klopfenstein profile over 45 mm).
 
-    step_exp60    exponential impedance over 60 mm (only the length changed)
-    step_klop45   Klopfenstein impedance over 45 mm (only the profile changed)
-
-Both use the same width ratio rule, feed and 188 ohm parallel strip as the
-improved balun.
-
-Usage: python3 change_steps.py
+    python3 change_steps.py
 """
 
 import numpy as np

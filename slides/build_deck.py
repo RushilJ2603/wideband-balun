@@ -312,7 +312,7 @@ text(s, 6.3, 4.55, 6.5, 2.8, [
     ("15 GHz: strongest lobe along the balun, 24° wide; the paper shows no 15 GHz pattern.", {"bullet": True}),
 ], size=12)
 
-# 9. Summary of validation
+# 10. Summary of validation
 s = new_slide("Validation summary", "Each result of the paper and what our simulation gives")
 table(s, 0.5, 1.6, 12.3, [
     ["result in [1]", "value in [1]", "this project"],
@@ -328,7 +328,7 @@ table(s, 0.5, 1.6, 12.3, [
     ["impedance of the table rows", "as stated", "two rows inconsistent; corrected design used"],
 ], widths=[3.6, 3.4, 5.3], size=12)
 
-# 10. Improved design
+# 11. Improved design
 sw = pd.read_csv(RES / "improved_sweep.csv")
 s = new_slide("Improved design", "Klopfenstein taper over 60 of the 70 mm, every cross-section solved for its impedance")
 picture(s, "fig_profiles", 0.4, 1.55, w=6.4)
@@ -346,7 +346,7 @@ for _, r in sw[(sw.p == 2.0) & sw.Lt.isin([45, 60]) & sw.gm.isin([0.10, 0.12, 0.
 label(s, 7.0, 4.95, "Line-model sweep")
 table(s, 7.0, 5.3, 5.8, rows, size=11, row_h=0.26)
 
-# 11. Improved results
+# 12. Improved results
 s = new_slide("Improved design: results", "Same board, same substrate, same settings in openEMS")
 picture(s, "fig_compare", 0.4, 1.5, w=6.6)
 table(s, 7.2, 1.6, 5.6, [
@@ -367,7 +367,7 @@ text(s, 7.2, 5.25, 5.6, 2.1, [
     ("Better balance and lower loss over the whole band.", {"bullet": True}),
 ], size=13)
 
-# 12. Conclusion
+# 13. Conclusion
 s = new_slide("Conclusion")
 text(s, 0.5, 1.7, 12.2, 5.2, [
     (f"The balun of [1], built to its impedance profile, is matched back to back from {B.lo_GHz:.2f} to 15 GHz (paper 1.75 to 15 GHz); balance, surface current, structure A and the balanced section test agree with the paper.", {"bullet": True, "space": 12}),

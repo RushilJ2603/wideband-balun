@@ -1,14 +1,5 @@
-"""Writes the balun outlines used by build_balun.m to geometry/*.csv.
-
-Each file lists z (mm from the unbalanced end), top strip width w and
-bottom conductor width wb for one balun.
-
-paper_B   Table I of the paper exactly as printed, widths joined by
-          straight lines.
-
-The outlines built to the impedances the table states (paper_B_stated,
-paper_A_stated) and the improved balun need the cross-section table and
-are written by design_improved.py.
+"""Writes geometry/paper_B.csv, Table I of the paper as printed. The other
+outlines are written by design_improved.py and change_steps.py.
 """
 
 from pathlib import Path
@@ -43,8 +34,7 @@ def paper_b():
 
 
 def short_middle(src, name, keep):
-    """Copy of a balun with the parallel-strip end cut to `keep` mm, used
-    for the common-mode check of Section II of the paper."""
+    """Copy of an outline with the parallel strip cut to `keep` mm."""
     d = np.loadtxt(OUT / f"{src}.csv", delimiter=",", skiprows=1)
     zmax = d[d[:, 1] != d[-1, 1], 0].max()
     zmax = max(zmax, d[np.isclose(d[:, 1], d[-1, 1]) & np.isclose(d[:, 2], d[-1, 2]), 0].min())

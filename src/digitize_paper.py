@@ -1,22 +1,10 @@
-"""Reads the S11 curves of Figs. 7(c), 7(d) and 10 of the paper and the
-simulated 10 GHz pattern of Fig. 11 from page images, so our results can be
-drawn over them.
+"""Reads the S11 curves of Figs. 7(c), 7(d) and 10 and the 10 GHz pattern
+of Fig. 11 of the paper from page crops.
 
     python3 digitize_paper.py <panel> <crop.png> <out.csv>
 
-<panel> is fig7c, fig7d, fig10 or fig11 and <crop.png> a crop of that
-panel; the pixel positions of the axis frame for each crop are in PANELS.
-In the S11 panels the simulated curve is the light blue dashed line and the
-measured one the dark blue solid line. Only the part of each curve below
--6.4 dB is read, which separates S11 from S21; frequencies where S11 lies
-above that are left empty.
-
-Fig. 11 is a polar plot from 0 dB at the outer circle to -40 dB at the
-centre, with the angle counted anticlockwise from the top. In the page
-image the circle is squashed into an ellipse, so the two radii are given
-separately. The crop is page 6 at 600 dpi, 1690 x 1450 pixels from
-(540, 2540). Only the simulated curve (solid blue) is read; the measured
-points are 30 degrees apart.
+<panel> is fig7c, fig7d, fig10 or fig11; the axis frame of each crop is in
+PANELS. Only the part of each S11 curve below -6.4 dB is read.
 """
 
 import sys

@@ -1,7 +1,6 @@
-% Writes the models for the live demonstration and for the study of the two
-% design changes: a coarse copy of each design that runs in about three
-% minutes, the taper length and profile changed one at a time, and the
-% improved balun with time-domain field recording.
+% Writes the demo models: a coarse copy of each design, the taper length
+% and profile changed one at a time, and the improved balun with field
+% recording over time.
 
 function build_demo()
 geo = @(n) fullfile('..', 'geometry', [n '.csv']);
